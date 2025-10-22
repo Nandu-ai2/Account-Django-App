@@ -1,12 +1,14 @@
-# accounts/views.py
 from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import CustomUserCreationForm
-from django.views.decorators.csrf import csrf_protect
 
-# Signup View
+# ✅ Homepage View
+def homepage(request):
+    return render(request, 'accounts/homepage.html')
+
+# ✅ Signup View
 def signup_view(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST, request.FILES)
@@ -23,7 +25,7 @@ def signup_view(request):
         form = CustomUserCreationForm()
     return render(request, 'accounts/signup.html', {'form': form})
 
-# Login View
+# ✅ Login View
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -38,18 +40,15 @@ def login_view(request):
                 return redirect('patient_dashboard')
         else:
             messages.error(request, "Invalid username or password.")
-            # 🔧 Instead of redirect, render template to preserve CSRF context
             return render(request, 'accounts/login.html')
-
     return render(request, 'accounts/login.html')
 
-
-# Logout View
+# ✅ Logout View
 def logout_view(request):
     logout(request)
     return redirect('login')
 
-# Dashboard Views
+# ✅ Dashboards
 @login_required
 def patient_dashboard(request):
     return render(request, 'accounts/patient_dashboard.html')
