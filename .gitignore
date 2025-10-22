@@ -1,17 +1,23 @@
-# Python
+# Django
 __pycache__/
 *.py[cod]
 *.sqlite3
+db.sqlite3
+*.log
 
-# Django
-/media/
-staticfiles/
+# Environment
 .env
+venv/
+.env.local
+*.pem
 
-# VS Code / IDE
+# Vercel
+.vercel
+staticfiles/
+media/
+
+# IDE/OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db

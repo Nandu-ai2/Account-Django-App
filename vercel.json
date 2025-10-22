@@ -1,8 +1,9 @@
 {
   "version": 2,
+  
   "builds": [
     {
-      "src": "multiuser_auth/wsgi.py",
+      "src": "api/index.py",
       "use": "@vercel/python"
     },
     {
@@ -17,7 +18,8 @@
     },
     {
       "src": "/(.*)",
-      "dest": "multiuser_auth/wsgi.py"
+      "dest": "api/index.py"
     }
   ]
 }
+
